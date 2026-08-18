@@ -1,0 +1,115 @@
+{
+  "name": "Tómalle outra · Cervexería & Picoteo",
+  "short_name": "Tómalle outra",
+  "description": "Bar contemporáneo y acogedor en el barrio del Couto, Ourense. Cervezas frescas de tirador y artesanas, tostas gallegas y pinchos con alma.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#120D09",
+  "theme_color": "#D97706",
+  "orientation": "portrait-primary",
+  "lang": "es-ES",
+  "categories": [
+    "food",
+    "lifestyle",
+    "entertainment"
+  ],
+  "icons": [
+    {
+      "src": "assets/icons/icon-72x72.png",
+      "sizes": "72x72",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-96x96.png",
+      "sizes": "96x96",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-128x128.png",
+      "sizes": "128x128",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-144x144.png",
+      "sizes": "144x144",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-152x152.png",
+      "sizes": "152x152",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-384x384.png",
+      "sizes": "384x384",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/icons/icon-maskable-192x192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon-maskable-512x512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    },
+    {
+      "src": "assets/icons/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "Ver Carta & Pinchos",
+      "short_name": "Carta",
+      "description": "Explora nuestra selección de cervezas y raciones",
+      "url": "./index.html#carta",
+      "icons": [{ "src": "assets/icons/icon-96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Horarios y Ubicación",
+      "short_name": "Dónde estamos",
+      "description": "Cómo llegar al Couto y consultar horarios",
+      "url": "./index.html#horarios",
+      "icons": [{ "src": "assets/icons/icon-96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Reservar Mesa",
+      "short_name": "Reservar",
+      "description": "Reserva tu mesa en terraza o comedor",
+      "url": "./index.html#reserva",
+      "icons": [{ "src": "assets/icons/icon-96x96.png", "sizes": "96x96" }]
+    },
+    {
+      "name": "Ruleta del Picoteo",
+      "short_name": "Ruleta",
+      "description": "Recomendador interactivo de birra y pincho",
+      "url": "./index.html#ruleta",
+      "icons": [{ "src": "assets/icons/icon-96x96.png", "sizes": "96x96" }]
+    }
+  ]
+}

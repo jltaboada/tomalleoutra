@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <linearGradient id="bgGradMask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F1610"/>
+      <stop offset="50%" stop-color="#140D08"/>
+      <stop offset="100%" stop-color="#0A0604"/>
+    </linearGradient>
+    <linearGradient id="goldGradMask" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="40%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="beerGradMask" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+    <linearGradient id="foamGradMask" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+    <filter id="subtleShadowMask" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Full square background for maskable -->
+  <rect width="512" height="512" fill="url(#bgGradMask)"/>
+
+  <!-- Content scaled inside safe area (center 80%) -->
+  <g transform="translate(51.2, 51.2) scale(0.8)">
+    <circle cx="256" cy="256" r="226" fill="none" stroke="url(#goldGradMask)" stroke-width="3" opacity="0.4" stroke-dasharray="8 6"/>
+    <circle cx="256" cy="256" r="214" fill="none" stroke="url(#goldGradMask)" stroke-width="2.5" opacity="0.8"/>
+    
+    <g transform="translate(0, -10)" filter="url(#subtleShadowMask)">
+      <g transform="translate(230, 240) rotate(-14) translate(-230, -240)">
+        <path d="M150 200 C125 200 120 265 150 275" fill="none" stroke="url(#goldGradMask)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M165 170 L175 285 Q176 295 186 295 L228 295 Q238 295 239 285 L249 170 Z" fill="url(#beerGradMask)" stroke="#FEF3C7" stroke-width="3"/>
+        <path d="M174 185 L182 280" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+        <circle cx="195" cy="255" r="3" fill="#FFF" opacity="0.6"/>
+        <circle cx="215" cy="235" r="2.5" fill="#FFF" opacity="0.5"/>
+        <path d="M155 170 Q165 145 185 152 Q200 140 218 146 Q235 138 250 150 Q260 162 255 172 Q245 178 230 174 Q210 178 190 174 Q170 178 155 170 Z" fill="url(#foamGradMask)" stroke="#D97706" stroke-width="1"/>
+      </g>
+      <g transform="translate(282, 240) rotate(14) translate(-282, -240)">
+        <path d="M362 200 C387 200 392 265 362 275" fill="none" stroke="url(#goldGradMask)" stroke-width="12" stroke-linecap="round"/>
+        <path d="M263 170 L273 285 Q274 295 284 295 L326 295 Q336 295 337 285 L347 170 Z" fill="url(#beerGradMask)" stroke="#FEF3C7" stroke-width="3"/>
+        <path d="M338 185 L330 280" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+        <circle cx="317" cy="255" r="3" fill="#FFF" opacity="0.6"/>
+        <circle cx="297" cy="235" r="2.5" fill="#FFF" opacity="0.5"/>
+        <path d="M257 172 Q252 162 262 150 Q277 138 294 146 Q312 140 327 152 Q347 145 357 170 Q342 178 322 174 Q302 178 282 174 Q267 178 257 172 Z" fill="url(#foamGradMask)" stroke="#D97706" stroke-width="1"/>
+      </g>
+      <g fill="url(#goldGradMask)">
+        <path d="M256 125 L259 138 L269 140 L259 144 L256 155 L253 144 L243 140 L253 138 Z" opacity="0.9"/>
+      </g>
+    </g>
+
+    <g text-anchor="middle">
+      <text x="256" y="365" font-family="'Outfit', 'Montserrat', 'Inter', system-ui, sans-serif" font-weight="900" font-size="34" fill="url(#goldGradMask)" letter-spacing="3">TÓMALLE OUTRA</text>
+      <text x="256" y="395" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="13" fill="#FEF3C7" letter-spacing="4">CERVEXERÍA &amp; PICOTEO</text>
+      <text x="256" y="425" font-family="'Inter', system-ui, sans-serif" font-weight="600" font-size="11" fill="#F59E0B" letter-spacing="2.5">O COUTO · OURENSE</text>
+    </g>
+  </g>
+</svg>

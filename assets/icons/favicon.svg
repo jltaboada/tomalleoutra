@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
+  <defs>
+    <linearGradient id="favBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#221811"/>
+      <stop offset="100%" stop-color="#0E0805"/>
+    </linearGradient>
+    <linearGradient id="favGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="50%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+    <linearGradient id="favBeer" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+  </defs>
+  <rect width="64" height="64" rx="14" fill="url(#favBg)"/>
+  <circle cx="32" cy="32" r="28" fill="none" stroke="url(#favGold)" stroke-width="1.5" opacity="0.6"/>
+  
+  <!-- Beer glass 1 -->
+  <g transform="translate(28, 30) rotate(-14) translate(-28, -30)">
+    <path d="M19 25 C16 25 15 32 19 34" fill="none" stroke="url(#favGold)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M21 21 L22 36 Q22.5 38 24 38 L29 38 Q30.5 38 31 36 L32 21 Z" fill="url(#favBeer)"/>
+    <!-- Foam -->
+    <path d="M19 21 Q21 17 24 18 Q27 16 30 18 Q33 17 34 21 Z" fill="#FFFDF0"/>
+  </g>
+
+  <!-- Beer glass 2 -->
+  <g transform="translate(36, 30) rotate(14) translate(-36, -30)">
+    <path d="M45 25 C48 25 49 32 45 34" fill="none" stroke="url(#favGold)" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M32 21 L33 36 Q33.5 38 35 38 L40 38 Q41.5 38 42 36 L43 21 Z" fill="url(#favBeer)"/>
+    <!-- Foam -->
+    <path d="M30 21 Q31 17 34 18 Q37 16 40 18 Q43 17 45 21 Z" fill="#FFFDF0"/>
+  </g>
+
+  <!-- Clink spark -->
+  <path d="M32 14 L33 18 L37 19 L33 20 L32 24 L31 20 L27 19 L31 18 Z" fill="url(#favGold)"/>
+  
+  <!-- Initial T.O. on bottom -->
+  <circle cx="32" cy="51" r="5" fill="#F59E0B" opacity="0.9"/>
+  <path d="M29.5 50 L34.5 50 M32 50 L32 53.5" stroke="#1F1610" stroke-width="1.2" stroke-linecap="round"/>
+</svg>

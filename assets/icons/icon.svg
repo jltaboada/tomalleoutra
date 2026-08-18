@@ -1,0 +1,137 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="100%" height="100%">
+  <defs>
+    <!-- Background Gradient -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1F1610"/>
+      <stop offset="50%" stop-color="#140D08"/>
+      <stop offset="100%" stop-color="#0A0604"/>
+    </linearGradient>
+    
+    <!-- Gold Gradient -->
+    <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FDE68A"/>
+      <stop offset="40%" stop-color="#F59E0B"/>
+      <stop offset="100%" stop-color="#B45309"/>
+    </linearGradient>
+
+    <!-- Beer Amber Gradient -->
+    <linearGradient id="beerGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FBBF24"/>
+      <stop offset="60%" stop-color="#D97706"/>
+      <stop offset="100%" stop-color="#92400E"/>
+    </linearGradient>
+
+    <!-- Foam Gradient -->
+    <linearGradient id="foamGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#FEF3C7"/>
+      <stop offset="100%" stop-color="#FDE68A"/>
+    </linearGradient>
+
+    <!-- Glow Effect -->
+    <filter id="glow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur stdDeviation="8" result="blur" />
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+
+    <filter id="subtleShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="0" dy="4" stdDeviation="6" flood-color="#000000" flood-opacity="0.6"/>
+    </filter>
+  </defs>
+
+  <!-- Background rounded rect -->
+  <rect width="512" height="512" rx="104" fill="url(#bgGrad)"/>
+
+  <!-- Outer Decorative Ring -->
+  <circle cx="256" cy="256" r="226" fill="none" stroke="url(#goldGrad)" stroke-width="3" opacity="0.4" stroke-dasharray="8 6"/>
+  <circle cx="256" cy="256" r="214" fill="none" stroke="url(#goldGrad)" stroke-width="2.5" opacity="0.8"/>
+  <circle cx="256" cy="256" r="202" fill="none" stroke="url(#goldGrad)" stroke-width="1" opacity="0.3"/>
+
+  <!-- Subtle Stars / Sparkles -->
+  <g fill="url(#goldGrad)" opacity="0.8">
+    <path d="M256 62 L260 74 L272 78 L260 82 L256 94 L252 82 L240 78 L252 74 Z"/>
+    <circle cx="108" cy="256" r="3"/>
+    <circle cx="404" cy="256" r="3"/>
+    <circle cx="150" cy="120" r="2"/>
+    <circle cx="362" cy="120" r="2"/>
+    <circle cx="150" cy="392" r="2"/>
+    <circle cx="362" cy="392" r="2"/>
+  </g>
+
+  <!-- Clinking Beer Glasses Graphic -->
+  <g transform="translate(0, -10)" filter="url(#subtleShadow)">
+    <!-- Left Beer Glass (tilted right) -->
+    <g transform="translate(230, 240) rotate(-14) translate(-230, -240)">
+      <!-- Glass handle -->
+      <path d="M150 200 C125 200 120 265 150 275" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Glass Body -->
+      <path d="M165 170 L175 285 Q176 295 186 295 L228 295 Q238 295 239 285 L249 170 Z" fill="url(#beerGrad)" stroke="#FEF3C7" stroke-width="3"/>
+      <!-- Beer highlight -->
+      <path d="M174 185 L182 280" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+      <!-- Bubbles -->
+      <circle cx="195" cy="255" r="3" fill="#FFF" opacity="0.6"/>
+      <circle cx="215" cy="235" r="2.5" fill="#FFF" opacity="0.5"/>
+      <circle cx="190" cy="210" r="2" fill="#FFF" opacity="0.6"/>
+      <circle cx="220" cy="265" r="3.5" fill="#FFF" opacity="0.5"/>
+      <!-- Foam Top -->
+      <path d="M155 170 Q165 145 185 152 Q200 140 218 146 Q235 138 250 150 Q260 162 255 172 Q245 178 230 174 Q210 178 190 174 Q170 178 155 170 Z" fill="url(#foamGrad)" stroke="#D97706" stroke-width="1"/>
+      <!-- Foam Droplet -->
+      <path d="M170 180 Q168 195 173 192 Q176 186 175 180 Z" fill="#FEF3C7"/>
+    </g>
+
+    <!-- Right Beer Glass (tilted left) -->
+    <g transform="translate(282, 240) rotate(14) translate(-282, -240)">
+      <!-- Glass handle -->
+      <path d="M362 200 C387 200 392 265 362 275" fill="none" stroke="url(#goldGrad)" stroke-width="12" stroke-linecap="round"/>
+      <!-- Glass Body -->
+      <path d="M263 170 L273 285 Q274 295 284 295 L326 295 Q336 295 337 285 L347 170 Z" fill="url(#beerGrad)" stroke="#FEF3C7" stroke-width="3"/>
+      <!-- Beer highlight -->
+      <path d="M338 185 L330 280" stroke="#FFFBEB" stroke-width="4" stroke-linecap="round" opacity="0.4"/>
+      <!-- Bubbles -->
+      <circle cx="317" cy="255" r="3" fill="#FFF" opacity="0.6"/>
+      <circle cx="297" cy="235" r="2.5" fill="#FFF" opacity="0.5"/>
+      <circle cx="322" cy="210" r="2" fill="#FFF" opacity="0.6"/>
+      <circle cx="292" cy="265" r="3.5" fill="#FFF" opacity="0.5"/>
+      <!-- Foam Top -->
+      <path d="M257 172 Q252 162 262 150 Q277 138 294 146 Q312 140 327 152 Q347 145 357 170 Q342 178 322 174 Q302 178 282 174 Q267 178 257 172 Z" fill="url(#foamGrad)" stroke="#D97706" stroke-width="1"/>
+      <!-- Foam Droplet -->
+      <path d="M342 180 Q344 195 339 192 Q336 186 337 180 Z" fill="#FEF3C7"/>
+    </g>
+
+    <!-- Clink Splash & Sparkles -->
+    <g fill="url(#goldGrad)">
+      <path d="M256 125 L259 138 L269 140 L259 144 L256 155 L253 144 L243 140 L253 138 Z" opacity="0.9"/>
+      <circle cx="240" cy="120" r="3.5" opacity="0.8"/>
+      <circle cx="272" cy="122" r="3" opacity="0.8"/>
+      <circle cx="256" cy="108" r="2.5" opacity="0.7"/>
+      <circle cx="248" cy="162" r="2" opacity="0.7"/>
+      <circle cx="264" cy="160" r="2.5" opacity="0.7"/>
+    </g>
+  </g>
+
+  <!-- Barley / Wheat sprigs on bottom sides -->
+  <g stroke="url(#goldGrad)" stroke-width="2" fill="none" opacity="0.75">
+    <!-- Left sprig -->
+    <path d="M125 365 Q145 390 185 405"/>
+    <ellipse cx="140" cy="372" rx="6" ry="3" transform="rotate(-30 140 372)" fill="#F59E0B"/>
+    <ellipse cx="158" cy="385" rx="6" ry="3" transform="rotate(-20 158 385)" fill="#F59E0B"/>
+    <ellipse cx="178" cy="397" rx="6" ry="3" transform="rotate(-10 178 397)" fill="#F59E0B"/>
+    <!-- Right sprig -->
+    <path d="M387 365 Q367 390 327 405"/>
+    <ellipse cx="372" cy="372" rx="6" ry="3" transform="rotate(30 372 372)" fill="#F59E0B"/>
+    <ellipse cx="354" cy="385" rx="6" ry="3" transform="rotate(20 354 385)" fill="#F59E0B"/>
+    <ellipse cx="334" cy="397" rx="6" ry="3" transform="rotate(10 334 397)" fill="#F59E0B"/>
+  </g>
+
+  <!-- Typography: TÓMALLE OUTRA -->
+  <g text-anchor="middle">
+    <!-- Curved banner ribbon or text -->
+    <text x="256" y="365" font-family="'Outfit', 'Montserrat', 'Inter', system-ui, sans-serif" font-weight="900" font-size="34" fill="url(#goldGrad)" letter-spacing="3" filter="url(#subtleShadow)">TÓMALLE OUTRA</text>
+    
+    <!-- Subtitle -->
+    <text x="256" y="395" font-family="'Inter', system-ui, sans-serif" font-weight="700" font-size="13" fill="#FEF3C7" letter-spacing="4" opacity="0.95">CERVEXERÍA &amp; PICOTEO</text>
+    
+    <!-- Location Badge -->
+    <text x="256" y="425" font-family="'Inter', system-ui, sans-serif" font-weight="600" font-size="11" fill="#F59E0B" letter-spacing="2.5" opacity="0.85">O COUTO · OURENSE</text>
+  </g>
+</svg>
