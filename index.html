@@ -1,0 +1,717 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <title>Tómalle outra · Cervexería & Picoteo | O Couto, Ourense</title>
+  
+  <!-- SEO & Metadatos Principales -->
+  <meta name="description" content="Tómalle outra: Tu bar de referencia en el barrio del Couto (Ourense). Cervezas frescas de tirador y artesanas, tostas de Pan de Cea, pinchos caseros y el auténtico ambiente gallego.">
+  <meta name="keywords" content="bar ourense, el couto ourense, cerveceria ourense, pinchos o couto, tapas gallegas, tostas pan de cea, tomalle outra, cervezas artesanas galicia">
+  <meta name="author" content="Tómalle outra">
+  <meta name="robots" content="index, follow">
+
+  <!-- Open Graph / Redes Sociales -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Tómalle outra · Cervexería & Picoteo en O Couto (Ourense)">
+  <meta property="og:description" content="El punto de encuentro para tomar unas cañas bien tiradas, tapear tostas gallegas y disfrutar con amigos en Ourense. ¡Tómalle outra!">
+  <meta property="og:image" content="assets/images/hero-bar.jpg">
+  <meta property="og:locale" content="es_ES">
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Tómalle outra · Cervexería & Picoteo">
+  <meta name="twitter:description" content="Cervezas de tirador, tostas de Pan de Cea y el mejor ambiente en O Couto, Ourense.">
+  <meta name="twitter:image" content="assets/images/hero-bar.jpg">
+
+  <!-- PWA & Mobile Web App Capabilities -->
+  <meta name="theme-color" content="#d97706">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="Tómalle outra">
+  <link rel="manifest" href="manifest.json">
+
+  <!-- Favicon e Iconos Corporativos -->
+  <link rel="icon" type="image/svg+xml" href="assets/icons/favicon.svg">
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/icons/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="16x16" href="assets/icons/favicon-16x16.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/icons/apple-touch-icon.png">
+
+  <!-- Google Fonts Preconnect -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS para el Mapa Interactivo -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+  <!-- Estilos con Cache Busting -->
+  <link rel="stylesheet" href="css/styles.css?v=1723968000">
+</head>
+<body>
+
+  <!-- Notificación de Modo Sin Conexión (PWA) -->
+  <div id="offlineBanner" class="offline-banner" role="status" aria-live="polite">
+    📡 Modo sin conexión activado. Navegas con los datos guardados en caché.
+  </div>
+
+  <!-- Header & Navegación -->
+  <header class="header" id="header">
+    <div class="container">
+      <!-- Logotipo de la Marca -->
+      <a href="#inicio" class="brand" aria-label="Tómalle outra - Inicio">
+        <img src="assets/icons/icon-96x96.png" alt="Logotipo Tómalle outra" class="brand-icon" width="44" height="44">
+        <div class="brand-text">
+          <span class="brand-title">TÓMALLE <span>OUTRA</span></span>
+          <span class="brand-subtitle">O Couto · Ourense</span>
+        </div>
+      </a>
+
+      <!-- Menú de Navegación -->
+      <nav class="nav-menu" id="navMenu" aria-label="Navegación principal">
+        <a href="#inicio" class="nav-link active">Inicio</a>
+        <a href="#sobre-nosotros" class="nav-link">Sobre Nosotros</a>
+        <a href="#carta" class="nav-link">Carta &amp; Tapas</a>
+        <a href="#ruleta" class="nav-link">Ruleta del Picoteo</a>
+        <a href="#galeria" class="nav-link">Ambiente</a>
+        <a href="#horarios" class="nav-link">Horarios &amp; Mapa</a>
+        <a href="#reserva" class="nav-link">Reservas</a>
+      </nav>
+
+      <!-- Acciones del Header -->
+      <div class="header-actions">
+        <!-- Indicador de Estado en Vivo (Abierto/Cerrado) -->
+        <div id="liveStatusPill" class="live-status-pill" title="Horario en tiempo real">
+          <span class="status-dot"></span>
+          <span id="liveStatusText">Comprobando horario...</span>
+        </div>
+
+        <!-- Botón PWA en Header (si disponible) -->
+        <button id="btnHeaderInstall" class="btn btn-outline btn-sm" style="display: none;">
+          📲 Instalar App
+        </button>
+
+        <a href="#carta" class="btn btn-primary btn-sm">Ver Carta</a>
+
+        <!-- Botón Hamburguesa Móvil -->
+        <button class="mobile-toggle" id="mobileToggle" aria-label="Abrir menú de navegación" aria-expanded="false">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       Sección Hero
+       ========================================================================== -->
+  <section class="hero" id="inicio">
+    <div class="hero-bg-wrapper">
+      <img src="assets/images/hero-bar.jpg" alt="Interior acogedor de Tómalle outra en O Couto" class="hero-bg-img" width="1600" height="900">
+      <div class="hero-overlay"></div>
+    </div>
+
+    <div class="container">
+      <div class="hero-badge-container">
+        <span class="hero-badge">
+          <span class="pin-icon">📍</span> Cervexería &amp; Picoteo no Barrio do Couto
+        </span>
+      </div>
+
+      <h1 class="hero-title">
+        Aquí non se pide unha...<br>
+        <span class="text-gradient">¡Tómalle outra!</span>
+      </h1>
+
+      <p class="hero-description">
+        El punto de encuentro en Ourense donde las cañas se tiran con maestría, las tostas se sirven en Pan de Cea crujiente y la sobremesa nunca tiene prisa.
+      </p>
+
+      <div class="hero-cta-group">
+        <a href="#carta" class="btn btn-primary">
+          🍺 Explorar la Carta
+        </a>
+        <a href="#horarios" class="btn btn-secondary">
+          📍 Dónde Estamos
+        </a>
+        <a href="#ruleta" class="btn btn-secondary">
+          🎲 Ruleta del Picoteo
+        </a>
+      </div>
+
+      <!-- Barra de Datos Clave -->
+      <div class="hero-stats">
+        <div class="stat-item">
+          <span class="stat-number">+12</span>
+          <span class="stat-label">Grifos &amp; Artesanas</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">100%</span>
+          <span class="stat-label">Pan de Cea &amp; D.O.</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">O Couto</span>
+          <span class="stat-label">Corazón de Ourense</span>
+        </div>
+        <div class="stat-item">
+          <span class="stat-number">4.9 ★</span>
+          <span class="stat-label">Valoración Vecinal</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: Sobre Nosotros
+       ========================================================================== -->
+  <section class="about-section" id="sobre-nosotros">
+    <div class="container">
+      <div class="about-grid">
+        <!-- Composición de Imágenes -->
+        <div class="about-images-composition">
+          <img src="assets/images/bar-ambience.jpg" alt="Ambiente animado en Tómalle outra" class="about-img-main" loading="lazy" width="600" height="440">
+          <div class="about-floating-card">
+            <span class="quote-icon">🍺</span>
+            <p>«A taberna onde os descoñecidos convértense en veciños e amigos.»</p>
+          </div>
+        </div>
+
+        <!-- Contenido -->
+        <div class="about-content">
+          <span class="section-badge">Nuestra Esencia</span>
+          <h2>El alma del barrio del Couto servida en copa fría</h2>
+          <p class="about-text">
+            Nacimos con una idea muy clara en el corazón de Ourense: devolverle a la cultura de bar la pausa, el cariño y el buen producto gallego. En <strong>Tómalle outra</strong> no entendemos de prisas; entendemos de risas compartidas, de serpentines helados y de tablas que llenan la mesa.
+          </p>
+          <p class="about-text">
+            Ubicados en pleno barrio del Couto, combinamos la calidez de las tabernas de toda la vida con una cuidada selección de cervezas de tirador, vinos de nuestras denominaciones de origen (Ribeiro, Ribeira Sacra, Valdeorras) y pinchos recién preparados.
+          </p>
+
+          <!-- 4 Pilares -->
+          <div class="about-pillars">
+            <div class="pillar-card">
+              <span class="pillar-icon">🍻</span>
+              <h3 class="pillar-title">Tirado Maestro</h3>
+              <p class="pillar-desc">Presión óptima, vaso frío y dos dedos de crema sedosa en cada trago.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🥖</span>
+              <h3 class="pillar-title">Materia Prima Local</h3>
+              <p class="pillar-desc">Auténtico Pan de Cea, quesos gallegos con D.O.P. y embutidos de aldea.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🍢</span>
+              <h3 class="pillar-title">Tapa de Cortesía</h3>
+              <p class="pillar-desc">Como manda la costumbre ourensana: con cada consumición, un buen bocado.</p>
+            </div>
+            <div class="pillar-card">
+              <span class="pillar-icon">🌿</span>
+              <h3 class="pillar-title">Opciones Inclusivas</h3>
+              <p class="pillar-desc">Propuestas vegetarianas sabrosas, opciones sin gluten y cervezas 0,0.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: Carta y Especialidades
+       ========================================================================== -->
+  <section class="menu-section" id="carta">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Nuestra Propuesta</span>
+        <h2 class="section-title">Carta de Cervezas &amp; Picoteo</h2>
+        <p class="section-subtitle">
+          Elige tu categoría favorita o busca entre nuestras cervezas de bodega, tostas crujientes, raciones y opciones vegetarianas.
+        </p>
+      </div>
+
+      <!-- Controles del Menú -->
+      <div class="menu-controls">
+        <!-- Buscador en Vivo -->
+        <div class="menu-search-bar">
+          <svg class="menu-search-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <input type="text" id="menuSearchInput" class="menu-search-input" placeholder="Buscar por plato, cerveza, ingrediente..." aria-label="Buscar en la carta">
+        </div>
+
+        <!-- Categorías Tabs -->
+        <div class="menu-categories" role="tablist">
+          <button class="category-tab active" data-category="todas" role="tab">✨ Todas</button>
+          <button class="category-tab" data-category="cervezas" role="tab">🍺 Cervezas</button>
+          <button class="category-tab" data-category="pinchos" role="tab">🍢 Pinchos &amp; Tapas</button>
+          <button class="category-tab" data-category="tostas" role="tab">🥪 Tostas de Cea</button>
+          <button class="category-tab" data-category="raciones" role="tab">🧀 Tablas &amp; Raciones</button>
+          <button class="category-tab" data-category="vinos" role="tab">🍷 Vinos &amp; Vermús</button>
+          <button class="category-tab" data-category="veggie" role="tab">🌱 Vegetarianas</button>
+          <button class="category-tab" data-category="singluten" role="tab">🌾 Sin Gluten</button>
+        </div>
+      </div>
+
+      <!-- Grid de Elementos de la Carta -->
+      <div class="menu-grid" id="menuGrid" aria-live="polite">
+        <!-- Renderizado dinámico vía app.js -->
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: A Ruleta do Picoteo (Recomendador)
+       ========================================================================== -->
+  <section class="roulette-section" id="ruleta">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">¿Indeciso hoy?</span>
+        <h2 class="section-title">A Ruleta do Picoteo</h2>
+        <p class="section-subtitle">
+          Selecciona tu plan de hoy, gira la ruleta y deja que el destino decida tu próxima ronda y maridaje perfecto.
+        </p>
+      </div>
+
+      <div class="roulette-wrapper">
+        <!-- Selector de Mood -->
+        <div class="roulette-mood-selector">
+          <button class="mood-btn active" data-mood="tardeo">🌅 Tardeo Relajado</button>
+          <button class="mood-btn" data-mood="fambre">🔥 Hambre Voraz</button>
+          <button class="mood-btn" data-mood="veggie">🌱 Plan Vegetariano</button>
+          <button class="mood-btn" data-mood="cata">🍻 Pasión Cervecera</button>
+        </div>
+
+        <!-- Caja de Ruleta -->
+        <div class="roulette-box" id="rouletteBox">
+          <div class="roulette-placeholder" id="roulettePlaceholder">
+            <span class="dice-icon">🎲</span>
+            <p>Pulsa el botón para descubrir tu maridaje recomendado</p>
+          </div>
+
+          <!-- Resultado -->
+          <div class="pairing-result" id="pairingResult">
+            <span class="pairing-badge" id="pairingBadge">Recomendación</span>
+            <h3 class="pairing-title" id="pairingTitle">Título</h3>
+            <div class="pairing-combo">
+              <div class="combo-item" id="pairingBeer">🍺 Cerveza</div>
+              <span class="combo-plus">+</span>
+              <div class="combo-item" id="pairingDish">🍢 Tapa</div>
+            </div>
+            <p class="pairing-toast" id="pairingToast">«¡Salud e forza!»</p>
+          </div>
+        </div>
+
+        <button class="btn btn-primary" id="btnSpinRoulette" style="font-size: 1.1rem; padding: 14px 34px;">
+          🎲 ¡Girar Ruleta &amp; Probar Suerte!
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: Galería y Ambiente
+       ========================================================================== -->
+  <section class="gallery-section" id="galeria">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">El Ambiente</span>
+        <h2 class="section-title">Momentos en Tómalle outra</h2>
+        <p class="section-subtitle">
+          Un rincón donde el tiempo se detiene y las conversaciones fluyen entre amigos y vecinos del Couto.
+        </p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="gallery-item">
+          <img src="assets/images/hero-bar.jpg" alt="Barra cálida y grifos de cerveza artesana" class="gallery-img" loading="lazy" width="800" height="400">
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Nuestra barra de tiradores fríos y ambiente acogedor</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/dish-tostas.jpg" alt="Tosta de lacón braseado con queso do Cebreiro" class="gallery-img" loading="lazy" width="400" height="300">
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Tostas recién horneadas con Pan de Cea</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/dish-pulpo.jpg" alt="Pulpo á feira con cachelos gallegos" class="gallery-img" loading="lazy" width="400" height="300">
+          <div class="gallery-overlay">
+            <span class="gallery-caption">El pulpo á feira más tierno de Ourense</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/dish-tabla.jpg" alt="Tabla de quesos de denominación de origen gallega" class="gallery-img" loading="lazy" width="400" height="300">
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Tablas de quesos y embutidos para compartir</span>
+          </div>
+        </div>
+        <div class="gallery-item">
+          <img src="assets/images/craft-beers.jpg" alt="Selección de cervezas tostadas y rubias" class="gallery-img" loading="lazy" width="400" height="300">
+          <div class="gallery-overlay">
+            <span class="gallery-caption">Variedad cervecera para todos los paladares</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: Horarios, Contacto y Mapa Interactivo
+       ========================================================================== -->
+  <section class="contact-section" id="horarios">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Visítanos</span>
+        <h2 class="section-title">Horarios &amp; Localización</h2>
+        <p class="section-subtitle">
+          Estamos en el barrio del Couto, muy cerca de ti. Consulta nuestros horarios o abre la ruta en tu móvil.
+        </p>
+      </div>
+
+      <div class="contact-grid">
+        <!-- Tarjeta de Información -->
+        <div class="contact-info-card">
+          <div class="info-item">
+            <div class="info-icon-box">📍</div>
+            <div class="info-content">
+              <h4>Dirección</h4>
+              <p>Rúa Ervedelo, 48 (Barrio del Couto)<br>32002 Ourense, Galicia (España)</p>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box">⏰</div>
+            <div class="info-content" style="width: 100%;">
+              <h4>Horario de Apertura</h4>
+              <table class="schedule-table">
+                <tbody>
+                  <tr>
+                    <td>Lunes</td>
+                    <td>12:00 – 00:00</td>
+                  </tr>
+                  <tr>
+                    <td>Martes</td>
+                    <td><em style="color: #fb7185;">Cerrado por descanso</em></td>
+                  </tr>
+                  <tr>
+                    <td>Miércoles y Jueves</td>
+                    <td>12:00 – 00:00</td>
+                  </tr>
+                  <tr>
+                    <td>Viernes y Sábado</td>
+                    <td>12:00 – 02:30</td>
+                  </tr>
+                  <tr>
+                    <td>Domingo</td>
+                    <td>12:30 – 23:30</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="info-item">
+            <div class="info-icon-box">📞</div>
+            <div class="info-content">
+              <h4>Contacto</h4>
+              <p>Teléfono: <a href="tel:+34988210000" style="color: var(--amber-400); font-weight: 600;">+34 988 21 00 00</a></p>
+              <p>WhatsApp: <a href="https://wa.me/34988210000" target="_blank" rel="noopener noreferrer" style="color: #34d399; font-weight: 600;">Enviar Mensaje Directo</a></p>
+            </div>
+          </div>
+
+          <div class="contact-cta-buttons">
+            <a href="https://www.google.com/maps/dir/?api=1&destination=42.3421,-7.8768" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
+              🗺️ Abrir en Google Maps
+            </a>
+            <a href="tel:+34988210000" class="btn btn-secondary btn-sm">
+              📞 Llamar al Bar
+            </a>
+          </div>
+        </div>
+
+        <!-- Contenedor del Mapa Interactivo Leaflet -->
+        <div class="map-wrapper">
+          <div id="map" aria-label="Mapa interactivo con la ubicación del bar Tómalle outra en O Couto, Ourense"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Sección: Reserva de Mesa
+       ========================================================================== -->
+  <section class="reservation-section" id="reserva">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-badge">Mesa Asegurada</span>
+        <h2 class="section-title">Reserva tu Mesa</h2>
+        <p class="section-subtitle">
+          Tanto si vienes de picoteo con tu grupo de amigos como si buscas mesa en la terraza, resérvala en 30 segundos.
+        </p>
+      </div>
+
+      <div class="reservation-box">
+        <form id="reservationForm" class="reservation-form">
+          <div class="form-group">
+            <label for="resName" class="form-label">Nombre y Apellidos *</label>
+            <input type="text" id="resName" class="form-control" placeholder="Ej. Brais Fernández" required>
+          </div>
+
+          <div class="form-group">
+            <label for="resPhone" class="form-label">Teléfono de Contacto *</label>
+            <input type="tel" id="resPhone" class="form-control" placeholder="Ej. 600 000 000" required>
+          </div>
+
+          <div class="form-group">
+            <label for="resDate" class="form-label">Fecha *</label>
+            <input type="date" id="resDate" class="form-control" required>
+          </div>
+
+          <div class="form-group">
+            <label for="resTime" class="form-label">Hora deseada *</label>
+            <select id="resTime" class="form-control" required>
+              <option value="13:00">13:00 h (Vermú / Comida)</option>
+              <option value="14:00">14:00 h (Comida)</option>
+              <option value="15:00">15:00 h (Comida)</option>
+              <option value="19:30">19:30 h (Tardeo)</option>
+              <option value="20:30">20:30 h (Picoteo noche)</option>
+              <option value="21:30">21:30 h (Cena)</option>
+              <option value="22:30">22:30 h (Cena)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="resPeople" class="form-label">Número de Comensales *</label>
+            <select id="resPeople" class="form-control" required>
+              <option value="2">2 personas</option>
+              <option value="3">3 personas</option>
+              <option value="4" selected>4 personas</option>
+              <option value="5">5 personas</option>
+              <option value="6">6 personas</option>
+              <option value="8+">8 o más personas (Grupo)</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="resZone" class="form-label">Zona Preferida</label>
+            <select id="resZone" class="form-control">
+              <option value="Terraza do Couto">☀️ Terraza exterior</option>
+              <option value="Comedor Rústico">🏡 Comedor interior climatizado</option>
+              <option value="Zona de Barra">🍻 Barra animada</option>
+            </select>
+          </div>
+
+          <div class="form-group full-width">
+            <label for="resNotes" class="form-label">Peticiones especiales o alergias</label>
+            <textarea id="resNotes" class="form-control" rows="2" placeholder="Indícanos si necesitas trona, tienes alergias o alguna petición especial..."></textarea>
+          </div>
+
+          <div class="form-group full-width" style="margin-top: 10px;">
+            <button type="submit" class="btn btn-primary" style="width: 100%; font-size: 1.05rem;">
+              📅 Confirmar Reserva de Mesa
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       Bandeja Flotante: Mi Comanda / Ronda de Amigos
+       ========================================================================== -->
+  <div id="orderTrayBar" class="order-tray-bar" role="button" aria-label="Ver mi ronda seleccionada">
+    <div class="tray-info">
+      <span class="tray-badge" id="trayCount">0</span>
+      <span class="tray-text">🍺 Tu Ronda:</span>
+      <span class="tray-total" id="trayTotal">0.00 €</span>
+    </div>
+    <button class="btn btn-primary btn-sm" style="padding: 6px 14px;">Ver Ronda</button>
+  </div>
+
+  <!-- ==========================================================================
+       Banner Flotante de Instalación PWA
+       ========================================================================== -->
+  <div id="pwaBanner" class="pwa-install-banner hidden">
+    <img src="assets/icons/icon-96x96.png" alt="Icono App Tómalle outra" class="pwa-icon" width="44" height="44">
+    <div class="pwa-text">
+      <h5>¿Instalar Tómalle outra?</h5>
+      <p>Acceso rápido a la carta, horarios y reservas sin ocupar espacio.</p>
+    </div>
+    <div class="pwa-actions">
+      <button id="btnInstallPwa" class="btn btn-primary btn-sm">Instalar</button>
+      <button id="pwaClose" class="pwa-close-btn" aria-label="Cerrar sugerencia de instalación">✕</button>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Modales
+       ========================================================================== -->
+  
+  <!-- Modal: Mi Ronda / Comanda -->
+  <div id="trayModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="trayModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closeTrayModal" aria-label="Cerrar comanda">✕</button>
+      <h3 id="trayModalTitle" style="color: var(--amber-400); margin-bottom: 6px; font-size: 1.4rem;">🍻 Tu Ronda Seleccionada</h3>
+      <p style="color: var(--text-muted); font-size: 0.88rem; margin-bottom: 20px;">
+        Revisa los pinchos y bebidas que deseas pedir para agilizar tu comanda en el bar.
+      </p>
+
+      <div id="trayModalList" style="margin-bottom: 20px; max-height: 260px; overflow-y: auto;"></div>
+
+      <div style="display: flex; justify-content: space-between; align-items: center; padding: 16px 0; border-top: 2px dashed var(--amber-600); margin-bottom: 20px;">
+        <span style="font-weight: 700; font-size: 1.1rem; color: #fff;">Total Estimado:</span>
+        <span id="trayModalSubtotal" style="font-family: var(--font-heading); font-size: 1.4rem; font-weight: 800; color: var(--amber-400);">0.00 €</span>
+      </div>
+
+      <div style="display: flex; gap: 10px; flex-direction: column;">
+        <button id="btnShareWhatsapp" class="btn btn-primary" style="width: 100%;">
+          💬 Compartir Ronda por WhatsApp
+        </button>
+        <button id="btnClearTray" class="btn btn-secondary btn-sm" style="width: 100%;">
+          🗑️ Vaciar Ronda
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal: Confirmación de Reserva -->
+  <div id="resConfirmModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="resConfTitle">
+    <div class="modal-card" style="text-align: center;">
+      <button class="modal-close" id="closeResModal" aria-label="Cerrar confirmación">✕</button>
+      <div style="font-size: 3.5rem; margin-bottom: 12px;">🎉</div>
+      <h3 id="resConfTitle" style="color: var(--amber-400); font-size: 1.5rem; margin-bottom: 8px;">¡Mesa Pre-Reservada!</h3>
+      <p style="color: var(--text-secondary); font-size: 0.95rem; margin-bottom: 20px;">
+        Hemos registrado tu solicitud en el libro de reservas de <strong>Tómalle outra</strong>.
+      </p>
+
+      <div style="background: var(--bg-tertiary); border: 1px solid var(--border-subtle); border-radius: var(--radius-md); padding: 16px; text-align: left; margin-bottom: 24px; font-size: 0.9rem;">
+        <div style="margin-bottom: 6px;"><strong>Código de Reserva:</strong> <span id="confRefCode" style="color: var(--amber-400); font-weight: 800;">TO-0000</span></div>
+        <div style="margin-bottom: 6px;"><strong>Titular:</strong> <span id="confName">-</span></div>
+        <div style="margin-bottom: 6px;"><strong>Teléfono:</strong> <span id="confPhone">-</span></div>
+        <div style="margin-bottom: 6px;"><strong>Fecha y Hora:</strong> <span id="confDateTime">-</span></div>
+        <div><strong>Detalles:</strong> <span id="confPeople">-</span></div>
+      </div>
+
+      <a id="btnResWhatsapp" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-primary" style="width: 100%; margin-bottom: 10px;">
+        📲 Enviar Copia por WhatsApp
+      </a>
+    </div>
+  </div>
+
+  <!-- Modal: Instrucciones PWA para iOS / Navegadores -->
+  <div id="pwaModal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="pwaModalTitle">
+    <div class="modal-card">
+      <button class="modal-close" id="closePwaModal" aria-label="Cerrar modal">✕</button>
+      <h3 id="pwaModalTitle" style="color: var(--amber-400); margin-bottom: 12px; font-size: 1.4rem;">📲 Cómo instalar Tómalle outra</h3>
+      <p style="color: var(--text-secondary); font-size: 0.92rem; margin-bottom: 20px;">
+        Instala nuestra Progressive Web App para tener la carta y reservas a un solo toque desde tu pantalla de inicio:
+      </p>
+
+      <div style="background: var(--bg-tertiary); border-radius: var(--radius-md); padding: 18px; margin-bottom: 16px;">
+        <h4 style="color: var(--amber-300); font-size: 1rem; margin-bottom: 8px;">🍏 En iPhone / iPad (Safari):</h4>
+        <ol style="color: var(--text-secondary); font-size: 0.88rem; padding-left: 20px; line-height: 1.6;">
+          <li>Pulsa el botón <strong>Compartir</strong> (icono con flecha hacia arriba ⎋) en la barra inferior de Safari.</li>
+          <li>Desplázate hacia abajo y selecciona <strong>"Añadir a la pantalla de inicio"</strong>.</li>
+          <li>Pulsa <strong>"Añadir"</strong> arriba a la derecha.</li>
+        </ol>
+      </div>
+
+      <div style="background: var(--bg-tertiary); border-radius: var(--radius-md); padding: 18px;">
+        <h4 style="color: var(--amber-300); font-size: 1rem; margin-bottom: 8px;">🤖 En Android / Chrome:</h4>
+        <p style="color: var(--text-secondary); font-size: 0.88rem; line-height: 1.5;">
+          Pulsa el menú de 3 puntos (⋮) en la esquina superior derecha y elige <strong>"Instalar aplicación"</strong> o <strong>"Añadir a pantalla de inicio"</strong>.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==========================================================================
+       Footer
+       ========================================================================== -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-grid">
+        <!-- Columna Marca -->
+        <div class="footer-brand">
+          <div class="brand">
+            <img src="assets/icons/icon-72x72.png" alt="Tómalle outra" class="brand-icon" width="40" height="40">
+            <div class="brand-text">
+              <span class="brand-title">TÓMALLE <span>OUTRA</span></span>
+              <span class="brand-subtitle">Cervexería &amp; Picoteo</span>
+            </div>
+          </div>
+          <p>
+            Tu rincón de encuentro en O Couto, Ourense. Cervezas bien tiradas, tostas con alma y el sabor inconfundible de nuestra tierra.
+          </p>
+          <div class="footer-socials">
+            <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Instagram">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="Facebook">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"></path></svg>
+            </a>
+            <a href="https://wa.me/34988210000" target="_blank" rel="noopener noreferrer" class="social-btn" aria-label="WhatsApp">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"></path></svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Columna Enlaces Rápidos -->
+        <div class="footer-column">
+          <h4>Navegación</h4>
+          <div class="footer-links">
+            <a href="#inicio">Inicio</a>
+            <a href="#sobre-nosotros">Sobre Nosotros</a>
+            <a href="#carta">Carta Completa</a>
+            <a href="#ruleta">Ruleta de Pinchos</a>
+            <a href="#galeria">Galería</a>
+            <a href="#reserva">Reservar Mesa</a>
+          </div>
+        </div>
+
+        <!-- Columna Especialidades -->
+        <div class="footer-column">
+          <h4>Especialidades</h4>
+          <div class="footer-links">
+            <a href="#carta">Cervezas de Bodega</a>
+            <a href="#carta">Tostas de Pan de Cea</a>
+            <a href="#carta">Tortilla Melosa do Couto</a>
+            <a href="#carta">Pulpo á Feira</a>
+            <a href="#carta">Tablas D.O.P. Gallegas</a>
+            <a href="#carta">Vinos de Ribeiro &amp; Mencía</a>
+          </div>
+        </div>
+
+        <!-- Columna Contacto & PWA -->
+        <div class="footer-column">
+          <h4>Contacto &amp; Ubicación</h4>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 8px;">
+            📍 Rúa Ervedelo, 48<br>Barrio do Couto, 32002 Ourense
+          </p>
+          <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 14px;">
+            📞 <a href="tel:+34988210000" style="color: var(--amber-400);">+34 988 21 00 00</a>
+          </p>
+          <div style="display: inline-flex; align-items: center; gap: 8px; font-size: 0.8rem; color: #34d399; background: rgba(16,185,129,0.1); padding: 5px 12px; border-radius: var(--radius-full); border: 1px solid rgba(16,185,129,0.3);">
+            <span>⚡ PWA Optimizada Offline</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Bottom -->
+      <div class="footer-bottom">
+        <p>&copy; 2026 Tómalle outra · Todos los derechos reservados. O Couto, Ourense (España).</p>
+        <p>¡Vémonos nas barras! 🍻</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Leaflet JS para el Mapa Interactivo -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+
+  <!-- Script Principal de la Aplicación con Cache Busting -->
+  <script src="js/app.js?v=1723968000"></script>
+</body>
+</html>
